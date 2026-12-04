@@ -1,4 +1,6 @@
 frontend/node_modules/
 frontend/.next/
 frontend/out/
+backend/node_modules/
+backend/dist/
 .env*
