@@ -1,5 +1,6 @@
 import express, { Request, Response } from 'express';
 import { financeRouter } from './routes/financeRoutes';
+import { ledgerRouter } from './routes/ledgerRoutes';
 import { ApiError, errorHandler } from './services/errors';
 
 export function createApp() {
@@ -12,12 +13,13 @@ export function createApp() {
     res.status(200).json({
       success: true,
       service: 'fincore-backend',
-      assessment: '02',
+      assessment: '03',
       status: 'ok',
     });
   });
 
   app.use('/api/v1', financeRouter);
+  app.use('/api/v1/ledger', ledgerRouter);
 
   app.use((req: Request, _res: Response, next) => {
     next(new ApiError(404, 'NOT_FOUND', `Route '${req.method} ${req.originalUrl}' not found.`));
